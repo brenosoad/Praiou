@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praia da Família SOAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ceu">
+    <svg class="sol" viewBox="0 0 120 120" aria-hidden="true">
+      <g class="raios" stroke="#ffb627" stroke-width="6" stroke-linecap="round">
+        <path d="M60 4v14M60 102v14M4 60h14M102 60h14M20 20l10 10M90 90l10 10M20 100l10-10M90 30l10-10"/>
+      </g>
+      <circle cx="60" cy="60" r="34" fill="#ffd23f"/>
+      <g class="olhos" fill="#5a3410"><circle cx="49" cy="54" r="4"/><circle cx="71" cy="54" r="4"/></g>
+      <path d="M45 68q15 17 30 0" fill="none" stroke="#5a3410" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#ff8c42" opacity=".6"><circle cx="39" cy="67" r="5"/><circle cx="81" cy="67" r="5"/></g>
+    </svg>
+    <div class="nuvem n1"></div><div class="nuvem n2"></div>
+
+    <h1><span>Praia da</span>Família SOAD</h1>
+    <p class="rota">Ibaté – SP <b aria-label="para">🚗💨</b> Guarujá – SP</p>
+    <p class="data"><span>Quinta-feira, 17/12/2026</span> <span>Saída às 03:00 da madrugada</span></p>
+
+    <section class="contador" id="contador" role="timer" aria-label="Tempo até a viagem">
+      <div><strong data-u="d">--</strong><span>Dias</span></div>
+      <div><strong data-u="h">--</strong><span>Horas</span></div>
+      <div><strong data-u="m">--</strong><span>Minutos</span></div>
+      <div><strong data-u="s">--</strong><span>Segundos</span></div>
+    </section>
+    <p class="chegou" id="chegou" role="status" hidden>É HOJE! PARTIU PRA PRAIA! 🌊</p>
+
+    <button type="button" id="festa">🎉 Comemorar</button>
+  </header>
+
+  <main class="praia">
+    <div class="mar">
+      <div class="onda o1"></div><div class="onda o2"></div><div class="onda o3"></div>
+      <span class="boia">🛟</span><span class="barco">⛵</span>
+    </div>
+    <div class="areia">
+      <span class="palmeira p1">🌴</span><span class="palmeira p2">🌴</span>
+      <div class="turma" id="turma"></div>
+      <p class="dica">Toque em um personagem ou na bola!</p>
+      <div class="objetos">
+        <span>⛱️</span><span>🏄</span><button type="button" class="bola" aria-label="Chutar a bola">🏐</button><span>🥥</span><span>🩴</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="personagens.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
