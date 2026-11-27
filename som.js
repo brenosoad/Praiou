@@ -2,8 +2,7 @@
 
 /* Ondas e gaivotas geradas com Web Audio (sem arquivos de áudio). */
 (() => {
-  const botao = document.getElementById("som");
-  let ctx, saida, timer, ligado = false;
+  let ctx, saida, timer;
 
   function criarMar() {
     // Ruído marrom em loop: base do som do mar
@@ -57,43 +56,25 @@
     }, espera);
   }
 
-  const tocando = () => ligado && ctx.state === "running";
-
-  // Ajusta botão, volume e gaivotas conforme o estado real do áudio
+  // Liga ou pausa as gaivotas conforme o estado real do áudio
   function atualizar() {
-    const ativo = tocando();
-    botao.textContent = ativo ? "🔇 Desligar som" : "🔊 Som da praia";
-    botao.setAttribute("aria-pressed", ativo);
+    const ativo = ctx.state === "running";
     saida.gain.setTargetAtTime(ativo ? 1 : 0, ctx.currentTime, 0.3);
     clearTimeout(timer);
     if (ativo) agendarGaivota(1500);
   }
 
-  function iniciar() {
-    ctx = new AudioContext();
-    saida = new GainNode(ctx, { gain: 0 });
-    saida.connect(ctx.destination);
-    criarMar();
-    ctx.addEventListener("statechange", atualizar);
-  }
-
-  function tocar() {
-    ligado = true;
-    ctx.resume().then(atualizar);
-  }
-
   // Se o navegador bloquear o autoplay, libera na primeira interação
-  function desbloquear(e) {
-    if (ligado && ctx.state !== "running" && !botao.contains(e.target)) tocar();
+  function tocar() {
+    if (ctx.state !== "running") ctx.resume();
   }
-  ["click", "touchend", "keydown"].forEach(tipo => document.addEventListener(tipo, desbloquear, true));
 
-  botao.addEventListener("click", () => {
-    if (!tocando()) return tocar();
-    ligado = false;
-    atualizar();
-  });
-
-  iniciar();
+  ctx = new AudioContext();
+  saida = new GainNode(ctx, { gain: 0 });
+  saida.connect(ctx.destination);
+  criarMar();
+  ctx.addEventListener("statechange", atualizar);
+  ["click", "touchend", "keydown"].forEach(tipo => document.addEventListener(tipo, tocar, true));
+  if (ctx.state === "running") atualizar();
   tocar(); // tenta tocar ao abrir a página
 })();
