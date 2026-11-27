@@ -24,8 +24,8 @@ h1 span{display:block;font-size:.48em}
 .contador strong.muda{animation:pop .45s ease-out}
 [hidden]{display:none!important}
 .chegou{font-size:clamp(1.8rem,6vw,3.6rem);font-weight:700;color:#fff;background:var(--laranja);max-width:760px;margin:28px auto 0;padding:24px 16px;border-radius:24px;animation:pulsar 1.2s ease-in-out infinite}
-#festa{margin-top:24px;font:700 1.1rem Fredoka,sans-serif;padding:12px 28px;border:0;border-radius:99px;background:var(--sol);color:var(--tinta);box-shadow:0 5px 0 var(--laranja);cursor:pointer}
-#festa:active{translate:0 4px;box-shadow:0 1px 0 var(--laranja)}
+#festa,#som{margin:24px 5px 0;font:700 1.1rem Fredoka,sans-serif;padding:12px 28px;border:0;border-radius:99px;background:var(--sol);color:var(--tinta);box-shadow:0 5px 0 var(--laranja);cursor:pointer}
+#festa:active,#som:active{translate:0 4px;box-shadow:0 1px 0 var(--laranja)}
 button:focus-visible,.pessoa:focus-visible{outline:4px solid var(--tinta);outline-offset:3px;border-radius:16px}
 
 .mar{position:relative;height:200px;background:linear-gradient(var(--mar),var(--turquesa))}
@@ -98,7 +98,7 @@ button:focus-visible,.pessoa:focus-visible{outline:4px solid var(--tinta);outlin
   .contador{margin-top:12px;max-width:520px}
   .contador strong{font-size:2.4rem}
   .sol{width:70px}
-  #festa{margin-top:14px}
+  #festa,#som{margin-top:14px}
   .mar{height:130px}
   .boia{top:50px;font-size:2.2rem}
   .palco{--h:260px}
