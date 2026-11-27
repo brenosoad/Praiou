@@ -103,5 +103,10 @@ button:focus-visible,.pessoa:focus-visible{outline:4px solid var(--tinta);outlin
   .boia{top:50px;font-size:2.2rem}
   .palco{--h:260px}
 }
+/* Separa as duplas em telas largas: Zé e Juju | Be e Naly */
+@media(min-width:700px){
+  .pessoa{width:calc(23% - 6px)}
+  .pessoa:nth-child(2){margin-right:6%}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 .praia{overflow-x:clip}
