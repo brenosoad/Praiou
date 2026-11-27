@@ -57,19 +57,43 @@
     }, espera);
   }
 
-  botao.addEventListener("click", async () => {
-    if (!ctx) {
-      ctx = new AudioContext();
-      saida = new GainNode(ctx, { gain: 0 });
-      saida.connect(ctx.destination);
-      criarMar();
-    }
-    ligado = !ligado;
-    botao.textContent = ligado ? "🔇 Desligar som" : "🔊 Som da praia";
-    botao.setAttribute("aria-pressed", ligado);
+  const tocando = () => ligado && ctx.state === "running";
+
+  // Ajusta botão, volume e gaivotas conforme o estado real do áudio
+  function atualizar() {
+    const ativo = tocando();
+    botao.textContent = ativo ? "🔇 Desligar som" : "🔊 Som da praia";
+    botao.setAttribute("aria-pressed", ativo);
+    saida.gain.setTargetAtTime(ativo ? 1 : 0, ctx.currentTime, 0.3);
     clearTimeout(timer);
-    await ctx.resume();
-    saida.gain.setTargetAtTime(ligado ? 1 : 0, ctx.currentTime, 0.3);
-    if (ligado) agendarGaivota(1500);
+    if (ativo) agendarGaivota(1500);
+  }
+
+  function iniciar() {
+    ctx = new AudioContext();
+    saida = new GainNode(ctx, { gain: 0 });
+    saida.connect(ctx.destination);
+    criarMar();
+    ctx.addEventListener("statechange", atualizar);
+  }
+
+  function tocar() {
+    ligado = true;
+    ctx.resume().then(atualizar);
+  }
+
+  // Se o navegador bloquear o autoplay, libera na primeira interação
+  function desbloquear(e) {
+    if (ligado && ctx.state !== "running" && !botao.contains(e.target)) tocar();
+  }
+  ["click", "touchend", "keydown"].forEach(tipo => document.addEventListener(tipo, desbloquear, true));
+
+  botao.addEventListener("click", () => {
+    if (!tocando()) return tocar();
+    ligado = false;
+    atualizar();
   });
+
+  iniciar();
+  tocar(); // tenta tocar ao abrir a página
 })();
